@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 06:52:40 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/27 08:16:44 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/11/30 03:01:40 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,6 +129,7 @@ void				sleep_ms(int ms);
 int					perform_compile(t_coder *coder);
 int					run_coder_cycle(t_coder *coder);
 int					stop_simulation(t_coordinator *coord, int coder_id);
+int					stop_simulation_locked(t_coordinator *coord, int coder_id);
 int					check_burnout(t_simulation *sim);
 void				*monitor_routine(void *arg);
 int					coder_stopped(t_coder *coder);
@@ -140,5 +141,7 @@ int					pair_ready(t_coordinator *coord, int left, int right,
 						long long now);
 int					find_eligible_index(t_coordinator *coord, long long now);
 int					heap_remove_at(t_heap *heap, int index, t_request *out);
+int					log_status(t_coder *coder, const char *message);
+int					log_compile_start_locked(t_coder *coder, long long now);
 
 #endif

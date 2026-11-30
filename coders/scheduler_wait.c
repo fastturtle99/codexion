@@ -6,41 +6,55 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 06:38:05 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/24 16:39:33 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/11/30 01:55:52 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 #include <errno.h>
 
-static long long	next_wake_ms(t_coordinator *c, long long deadline,
+// This helper checks: Has the deadline already expired?
+// Are its dongles currently occupied?
+// If theyre free, when will they both finish CD?
+static long long	request_ready_at(t_coordinator *c, t_request req,
 		long long now)
 {
-	t_request	head;
 	long long	ready;
 	int			left;
 	int			right;
 
-	if (c->waiting.size == 0 || c->coder_count < 2)
-		return (deadline);
-	head = c->waiting.items[0];
-	if (head.deadline <= now)
-		return (deadline);
-	right = head.coder_id - 1;
+	if (now >= req.deadline)
+		return (0);
+	right = req.coder_id - 1;
 	left = (right + c->coder_count - 1) % c->coder_count;
-	if (c->dongles[left].in_use || c->dongles[right].in_use)
-		return (deadline);
+	if (left == right || c->dongles[left].in_use || c->dongles[right].in_use)
+		return (0);
 	ready = c->dongles[left].cooldown_until;
 	if (c->dongles[right].cooldown_until > ready)
 		ready = c->dongles[right].cooldown_until;
-	if (ready < deadline)
+	if (ready <= now || ready >= req.deadline)
+		return (0);
+	return (ready);
+}
+
+// Find the earliest useful wake-up time
+static long long	next_wake_ms(t_coordinator *c, long long deadline,
+		long long now)
+{
+	long long	ready;
+	long long	wake_at;
+	int			i;
+
+	wake_at = deadline;
+	i = 0;
+	while (i < c->waiting.size)
 	{
-		if (ready > now)
-			return (ready);
-		else
-			return (now);
+		ready = request_ready_at(c, c->waiting.items[i], now);
+		if (ready > now && ready < wake_at)
+			wake_at = ready;
+		i++;
 	}
-	return (deadline);
+	return (wake_at);
 }
 
 static int	wait_until_change(t_coordinator *c, long long deadline)

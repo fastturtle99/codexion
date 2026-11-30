@@ -6,7 +6,7 @@
 #    By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/18 07:01:36 by anasufi           #+#    #+#              #
-#    Updated: 2026/11/27 08:16:57 by anasufi          ###   ########.fr        #
+#    Updated: 2026/11/30 02:19:36 by anasufi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -42,6 +42,7 @@ SRC = main.c \
 	  scheduler_select.c \
 	  scheduler_conflict.c \
 	  request_heap_remove.c \
+	  logging.c \
 
 OBJ = $(SRC:.c=.o)
 

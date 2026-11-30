@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:16:05 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/26 18:40:05 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/11/30 02:36:47 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,10 @@ static int	record_compile_start(t_coder *coder)
 		+ coder->config->time_to_burnout)
 		status = 2;
 	if (!status)
+	{
 		coder->last_compile_start = now;
+		status = log_compile_start_locked(coder, now);
+	}
 	if (pthread_mutex_unlock(&coord->mutex) != 0)
 		return (1);
 	return (status);

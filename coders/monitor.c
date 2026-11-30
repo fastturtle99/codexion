@@ -6,12 +6,11 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:54:32 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/25 17:18:23 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/11/30 03:13:03 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <stdio.h>
 
 static int	find_expired_coder(t_simulation *sim, long long now)
 {
@@ -30,16 +29,15 @@ static int	find_expired_coder(t_simulation *sim, long long now)
 	return (0);
 }
 
-static int	mark_burnout(t_coordinator *coord, int id)
-{
-	coord->stopped = 1;
-	coord->burned_out_id = id;
-	printf("Coder %d burned out\n", id);
-	if (pthread_cond_broadcast(&coord->changed) != 0)
-		return (-1);
-	return (id);
-}
-
+/*
+** Checks whether any coder has exceeded their burnout deadline.
+** If burnout is detected, stops the simulation and notifies waiting threads.
+**
+** Returns:
+**  0  - No burnout detected
+** >0  - ID of the burned-out coder
+** -1  - Internal error
+*/
 int	check_burnout(t_simulation *sim)
 {
 	t_coordinator	*coord;
@@ -57,8 +55,8 @@ int	check_burnout(t_simulation *sim)
 			id = -1;
 		else
 			id = find_expired_coder(sim, now);
-		if (id > 0)
-			id = mark_burnout(coord, id);
+		if (id > 0 && stop_simulation_locked(coord, id) != 0)
+			id = -1;
 	}
 	if (pthread_mutex_unlock(&coord->mutex) != 0)
 		return (-1);

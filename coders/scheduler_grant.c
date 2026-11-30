@@ -6,12 +6,11 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 07:46:38 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/27 08:04:15 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/11/30 03:02:28 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <stdio.h>
 
 int	pair_ready(t_coordinator *coord, int left, int right, long long now)
 {
@@ -35,10 +34,7 @@ static void	mark_granted(t_coordinator *coord, int left, int right,
 
 static int	stop_expired_head(t_coordinator *coord, int coder_id)
 {
-	coord->stopped = 1;
-	coord->burned_out_id = coder_id;
-	printf("Coder %d burned out\n", coder_id);
-	if (pthread_cond_broadcast(&coord->changed) != 0)
+	if (stop_simulation_locked(coord, coder_id) != 0)
 		return (-1);
 	return (0);
 }
@@ -46,19 +42,22 @@ static int	stop_expired_head(t_coordinator *coord, int coder_id)
 static int	grant_head(t_coordinator *coord, t_request *out, long long now)
 {
 	t_request	request;
+	int			index;
 	int			left;
 	int			right;
 
 	if (coord->waiting.size == 0)
 		return (0);
 	request = coord->waiting.items[0];
-	right = request.coder_id - 1;
-	left = (right + coord->coder_count - 1) % coord->coder_count;
 	if (now >= request.deadline)
 		return (stop_expired_head(coord, request.coder_id));
-	if (!pair_ready(coord, left, right, now))
+	index = find_eligible_index(coord, now);
+	if (index < 0)
 		return (0);
-	if (heap_pop(&coord->waiting, out) != 0)
+	request = coord->waiting.items[index];
+	right = request.coder_id - 1;
+	left = (right + coord->coder_count - 1) % coord->coder_count;
+	if (heap_remove_at(&coord->waiting, index, out) != 0)
 		return (-1);
 	mark_granted(coord, left, right, out->coder_id);
 	return (1);
