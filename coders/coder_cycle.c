@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:27:22 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 02:52:37 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/11/30 05:28:05 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,20 +40,33 @@ static int	record_compile(t_coder *coder)
 	return (0);
 }
 
+static int	compile_with_dongles(t_coder *coder)
+{
+	int	compile_error;
+	int	unlock_error;
+	int	release_error;
+
+	if (lock_coder_dongles(coder) != 0)
+	{
+		release_pair(coder);
+		return (1);
+	}
+	compile_error = perform_compile(coder);
+	unlock_error = unlock_coder_dongles(coder);
+	release_error = release_pair(coder);
+	return (compile_error || unlock_error || release_error);
+}
+
 int	run_coder_cycle(t_coder *coder)
 {
 	long long	deadline;
-	int			compile_result;
-	int			release_result;
 
 	deadline = coder->last_compile_start + coder->config->time_to_burnout;
 	if (submit_request(coder->coordinator, coder->id, deadline))
 		return (1);
 	if (wait_for_grant(coder, deadline))
 		return (1);
-	compile_result = perform_compile(coder);
-	release_result = release_pair(coder);
-	if (compile_result || release_result)
+	if (compile_with_dongles(coder))
 		return (1);
 	if (record_compile(coder))
 		return (1);

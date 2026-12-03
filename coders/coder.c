@@ -6,12 +6,11 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 06:06:03 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/25 17:23:11 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/03 06:30:52 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -21,16 +20,15 @@ static void	*coder_routine(void *arg)
 	int		stopped;
 
 	coder = (t_coder *)arg;
+	if (coder->config->number_of_coders == 1)
+		return (run_single_coder(coder));
 	while (coder->compiles_done < coder->config->number_of_compiles_required)
 	{
 		if (run_coder_cycle(coder))
 		{
 			stopped = coder_stopped(coder);
 			if (stopped != 1)
-			{
 				stop_simulation(coder->coordinator, 0);
-				printf("Coder %d: cycle error\n", coder->id);
-			}
 			return (NULL);
 		}
 	}

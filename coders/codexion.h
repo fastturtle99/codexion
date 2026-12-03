@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 06:52:40 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 03:01:40 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/11/30 05:26:39 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,5 +143,8 @@ int					find_eligible_index(t_coordinator *coord, long long now);
 int					heap_remove_at(t_heap *heap, int index, t_request *out);
 int					log_status(t_coder *coder, const char *message);
 int					log_compile_start_locked(t_coder *coder, long long now);
+void				*run_single_coder(t_coder *coder);
+int					lock_coder_dongles(t_coder *coder);
+int					unlock_coder_dongles(t_coder *coder);
 
 #endif

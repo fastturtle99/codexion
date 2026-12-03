@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 06:38:05 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 01:55:52 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/11/30 05:43:37 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,10 +81,10 @@ static int	wait_once(t_coder *coder, long long deadline)
 	c = coder->coordinator;
 	if (pthread_mutex_lock(&c->mutex) != 0)
 		return (-1);
-	if (c->stopped)
-		result = -1;
-	else if (c->granted[coder->id - 1])
+	if (c->granted[coder->id - 1])
 		result = 1;
+	else if (c->stopped)
+		result = -1;
 	else
 		result = wait_until_change(c, deadline);
 	if (pthread_mutex_unlock(&c->mutex) != 0)
