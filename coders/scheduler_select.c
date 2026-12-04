@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 08:04:52 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 01:35:43 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/03 06:57:05 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	request_eligible(t_coordinator *coord, t_request req, long long now)
 		return (0);
 	if (!pair_ready(coord, left, right, now))
 		return (0);
-	if (blocked_by_prior_request(coord, req))
+	if (blocked_by_prior_request(coord, req, now))
 		return (0);
 	return (1);
 }

@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 07:26:22 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/25 07:32:39 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/03 06:34:35 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,14 @@ void	*monitor_routine(void *arg)
 	while (1)
 	{
 		result = check_burnout(sim);
+		if (result == 0)
+			result = monitor_done(sim);
 		if (result != 0)
+		{
+			if (result < 0)
+				stop_simulation(&sim->coord, 0);
 			break ;
-		result = monitor_done(sim);
-		if (result != 0)
-			break ;
+		}
 		sleep_ms(1);
 	}
 	return (NULL);

@@ -6,7 +6,7 @@
 #    By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/18 07:01:36 by anasufi           #+#    #+#              #
-#    Updated: 2026/11/30 05:28:44 by anasufi          ###   ########.fr        #
+#    Updated: 2026/12/03 07:49:02 by anasufi          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -44,7 +44,9 @@ SRC = main.c \
 	  request_heap_remove.c \
 	  logging.c \
 	  coder_single.c \
-	  coder_dongle_lock.c \
+	  coder_dongle_lock.c
+
+SRC := $(addprefix coders/,$(SRC))
 
 OBJ = $(SRC:.c=.o)
 
@@ -53,7 +55,7 @@ all: $(NAME)
 $(NAME): $(OBJ)
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-%.o: %.c codexion.h
+%.o: %.c coders/codexion.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

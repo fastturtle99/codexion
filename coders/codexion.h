@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 06:52:40 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 05:26:39 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/03 06:56:55 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,6 @@ int					init_coordinator(t_coordinator *coord, t_dongle *dongles,
 						t_config *config);
 void				destroy_coordinator(t_coordinator *coord);
 long long			get_time_ms(void);
-int					reserve_pair(t_coordinator *coord, int left, int right);
 int					release_pair(t_coder *coder);
 int					init_simulation(t_simulation *sim, t_config *config);
 void				destroy_simulation(t_simulation *sim);
@@ -136,7 +135,7 @@ int					coder_stopped(t_coder *coder);
 int					coder_sleep(t_coder *coder, int ms);
 int					requests_conflict(int first_id, int second_id, int count);
 int					blocked_by_prior_request(t_coordinator *coord,
-						t_request candidate);
+						t_request candidate, long long now);
 int					pair_ready(t_coordinator *coord, int left, int right,
 						long long now);
 int					find_eligible_index(t_coordinator *coord, long long now);
