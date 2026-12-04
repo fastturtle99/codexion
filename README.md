@@ -117,6 +117,8 @@ The monitor and coder threads synchronize access to compilation progress using t
 Reference documentation relevant to this project:
 
 - [What is Posix? - David Feynman](https://www.youtube.com/watch?v=vW88MBRACNk)
+- [What is a mutex in C? (pthread_mutex) - CodeVault](https://www.youtube.com/watch?v=oq29KUy29iQ)
+- [The dining Philosophers in C - Oceano](https://www.youtube.com/watch?v=zOpzGHwJ3MU)
 - [POSIX threads — Linux manual pages](https://man7.org/linux/man-pages/man7/pthreads.7.html)
 - [pthread_mutex_lock — POSIX documentation](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html)
 - [pthread_cond_wait — POSIX documentation](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html)
