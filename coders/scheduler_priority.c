@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 07:49:06 by anasufi           #+#    #+#             */
-/*   Updated: 2026/12/03 07:30:21 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/08 17:26:23 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,7 @@ int	blocked_by_prior_request(t_coordinator *coord, t_request candidate,
 			&& requests_conflict(other.coder_id, candidate.coder_id,
 				coord->coder_count))
 		{
-			if (coord->waiting.scheduler == SCHEDULER_FIFO || prior_ready(coord,
-					other, now))
+			if (prior_ready(coord, other, now))
 				return (1);
 		}
 		i++;

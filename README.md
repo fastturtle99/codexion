@@ -293,3 +293,49 @@ echo $?
 Expected: Zero unsuppressed thread errors, exit code `0`.
 
 Helgrind can identify data races and some synchronization errors, but successful tests do not prove complete race freedom.
+
+### Test scheduler priority
+
+This test verifies that FIFO prioritizes arrival order, while EDF prioritizes the earliest deadline.
+
+```bash
+cat > /tmp/codexion_priority_test.c <<'EOF'
+#include "codexion.h"
+#include <stdio.h>
+
+int main(void)
+{
+    t_request a = {0};
+    t_request b = {0};
+
+    a.coder_id = 1;
+    a.arrival_order = 1;
+    a.deadline = 5000;
+
+    b.coder_id = 2;
+    b.arrival_order = 2;
+    b.deadline = 3000;
+
+    printf("FIFO: Coder %d has priority\n",
+        request_before(a, b, SCHEDULER_FIFO) ? 1 : 2);
+    printf("EDF:  Coder %d has priority\n",
+        request_before(a, b, SCHEDULER_EDF) ? 1 : 2);
+    return (0);
+}
+EOF
+
+cc -Wall -Wextra -Werror -pthread -I coders \
+    /tmp/codexion_priority_test.c coders/scheduler.c \
+    -o /tmp/codexion_priority_test
+
+/tmp/codexion_priority_test
+```
+
+**Expected output:**
+
+```text
+FIFO: Coder 1 has priority
+EDF:  Coder 2 has priority
+```
+
+This test verifies the priority comparison functions independently. It does not prove that the complete scheduler always grants dongles according to those priorities under contention.
