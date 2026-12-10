@@ -6,12 +6,15 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/18 06:52:29 by anasufi           #+#    #+#             */
-/*   Updated: 2026/10/19 01:24:21 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:19:15 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Swaps the values of two integers using their pointers.
+*/
 void	swap(int *a, int *b)
 {
 	int	temp;
@@ -21,6 +24,9 @@ void	swap(int *a, int *b)
 	*b = temp;
 }
 
+/*
+** Swaps the values of two integers using their pointers.
+*/
 void	request_swap(t_request *a, t_request *b)
 {
 	t_request	temp;
@@ -30,6 +36,11 @@ void	request_swap(t_request *a, t_request *b)
 	*b = temp;
 }
 
+/*
+** Inserts an integer into a min-heap.
+** Moves the value upward to preserve heap ordering.
+** Returns 0 on success, or 1 if the heap is full.
+*/
 int	heap_insert(int *heap, int *size, int capacity, int value)
 {
 	int	i;
@@ -51,6 +62,10 @@ int	heap_insert(int *heap, int *size, int capacity, int value)
 	return (0);
 }
 
+/*
+** Restores min-heap ordering by moving the root downward.
+** Repeatedly swaps with the smaller child when necessary.
+*/
 static void	heap_sift_down(int *heap, int size)
 {
 	int	i;
@@ -75,6 +90,11 @@ static void	heap_sift_down(int *heap, int size)
 	}
 }
 
+/*
+** Removes the smallest integer from the heap.
+** Replaces the root with the last element and restores ordering.
+** Returns 0 on success, or 1 if the heap is empty.
+*/
 int	heap_remove(int *heap, int *size, int *removed)
 {
 	if (*size == 0)

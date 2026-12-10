@@ -6,12 +6,17 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:27:22 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 05:28:05 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/09 13:11:19 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Performs the debugging and refactoring stages of a coder cycle.
+** Checks the simulation state and logs each stage before sleeping.
+** Returns 0 if both stages finish, otherwise 1.
+*/
 static int	debug_and_refactor(t_coder *coder)
 {
 	if (coder_stopped(coder) != 0)
@@ -27,6 +32,11 @@ static int	debug_and_refactor(t_coder *coder)
 	return (coder_sleep(coder, coder->config->time_to_refactor));
 }
 
+/*
+** Increments the coder's completed compilation count.
+** Protects the update with the coordinator mutex.
+** Returns 0 on success, otherwise 1.
+*/
 static int	record_compile(t_coder *coder)
 {
 	t_coordinator	*coord;
@@ -40,6 +50,11 @@ static int	record_compile(t_coder *coder)
 	return (0);
 }
 
+/*
+** Locks the coder's two dongles and performs compilation.
+** Unlocks both dongles and releases their coordinator reservation.
+** Returns 0 if all operations succeed, otherwise 1.
+*/
 static int	compile_with_dongles(t_coder *coder)
 {
 	int	compile_error;
@@ -57,6 +72,12 @@ static int	compile_with_dongles(t_coder *coder)
 	return (compile_error || unlock_error || release_error);
 }
 
+/*
+** Executes one complete coder cycle.
+** Requests dongles, waits for permission, and performs compilation.
+** Records the compile and runs debugging and refactoring if needed.
+** Returns 0 on success, otherwise 1.
+*/
 int	run_coder_cycle(t_coder *coder)
 {
 	long long	deadline;

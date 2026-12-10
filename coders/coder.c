@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 06:06:03 by anasufi           #+#    #+#             */
-/*   Updated: 2026/12/03 06:30:52 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/09 12:35:17 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,12 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+/*
+** Entry point for each coder thread.
+** Runs compile cycles until the required count is reached or work fails.
+** Uses a separate routine when only one coder exists.
+** Stops the simulation on an unexpected cycle failure.
+*/
 static void	*coder_routine(void *arg)
 {
 	t_coder	*coder;
@@ -35,6 +41,11 @@ static void	*coder_routine(void *arg)
 	return (NULL);
 }
 
+/*
+** Initializes coder data and creates their worker threads.
+** Assigns each coder its two dongle indices in the circular layout.
+** Returns the number of threads successfully created.
+*/
 static int	create_coders(t_coder *coders, t_config *config, t_dongle *dongles,
 		t_coordinator *coord)
 {
@@ -64,6 +75,11 @@ static int	create_coders(t_coder *coders, t_config *config, t_dongle *dongles,
 	return (i);
 }
 
+/*
+** Waits for the specified number of coder threads to terminate.
+** Attempts to join every thread even if an earlier join fails.
+** Returns 0 on success, otherwise 1.
+*/
 static int	join_coders(t_coder *coders, int count)
 {
 	int	i;
@@ -82,6 +98,12 @@ static int	join_coders(t_coder *coders, int count)
 	return (failed);
 }
 
+/*
+** Handles simulation shutdown and thread synchronization.
+** Stops the simulation if the monitor could not be started.
+** Joins worker and monitor threads and cleans up if joins succeed.
+** Returns 0 on successful completion, otherwise 1.
+*/
 static int	finish_simulation(t_simulation *sim, int created, int monitor_ok)
 {
 	int	join_failed;
@@ -101,6 +123,12 @@ static int	finish_simulation(t_simulation *sim, int created, int monitor_ok)
 	return (result);
 }
 
+/*
+** Initializes the simulation and records its starting time.
+** Creates coder threads and starts the burnout monitor.
+** Delegates thread joining and cleanup to finish_simulation().
+** Returns 0 on successful completion, otherwise 1.
+*/
 int	start_coders(t_config *config)
 {
 	t_simulation	sim;

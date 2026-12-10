@@ -6,12 +6,16 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/21 05:14:10 by anasufi           #+#    #+#             */
-/*   Updated: 2026/10/21 05:39:16 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:19:51 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Restores request heap ordering by moving the root downward.
+** Selects the higher-priority child using request_before().
+*/
 static void	request_sift_down(t_heap *heap)
 {
 	int	i;
@@ -35,6 +39,11 @@ static void	request_sift_down(t_heap *heap)
 	}
 }
 
+/*
+** Removes the highest-priority request from the heap.
+** Replaces the root with the last request and restores ordering.
+** Returns 0 on success, or 1 if the heap is empty.
+*/
 int	heap_pop(t_heap *heap, t_request *removed)
 {
 	if (heap->size == 0)

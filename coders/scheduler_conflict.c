@@ -6,12 +6,17 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 07:36:51 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/27 07:37:00 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:13:04 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Checks whether two coders require any of the same dongles.
+** Calculates their left and right indices in the circular layout.
+** Returns 1 if their dongle pairs overlap, otherwise 0.
+*/
 int	requests_conflict(int first_id, int second_id, int count)
 {
 	int	left_a;

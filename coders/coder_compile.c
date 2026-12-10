@@ -6,12 +6,18 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 19:16:05 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 02:36:47 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/09 12:38:21 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Records a coder's compile start while holding the coordinator mutex.
+** Checks whether the simulation stopped or the deadline expired.
+** Updates the last compile timestamp and logs a valid start.
+** Returns 0 on success, 2 on burnout, or nonzero on other failure.
+*/
 static int	record_compile_start(t_coder *coder)
 {
 	t_coordinator	*coord;
@@ -36,6 +42,12 @@ static int	record_compile_start(t_coder *coder)
 	return (status);
 }
 
+/*
+** Records the compile start and checks for burnout.
+** Stops the simulation if the coder has exceeded its deadline.
+** Sleeps for the configured compilation duration on success.
+** Returns 0 on success, otherwise 1.
+*/
 int	perform_compile(t_coder *coder)
 {
 	int	status;

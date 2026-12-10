@@ -6,12 +6,18 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:54:32 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 03:13:03 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:21:53 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Searches for a coder whose burnout deadline has expired.
+** Skips coders that completed their required compilations.
+** Must be called while holding the coordinator mutex.
+** Returns the expired coder's ID, or 0 if none is found.
+*/
 static int	find_expired_coder(t_simulation *sim, long long now)
 {
 	t_coder	*coder;
@@ -30,13 +36,9 @@ static int	find_expired_coder(t_simulation *sim, long long now)
 }
 
 /*
-** Checks whether any coder has exceeded their burnout deadline.
-** If burnout is detected, stops the simulation and notifies waiting threads.
-**
-** Returns:
-**  0  - No burnout detected
-** >0  - ID of the burned-out coder
-** -1  - Internal error
+** Checks for burnout while holding the coordinator mutex.
+** Stops the simulation and notifies waiting threads on burnout.
+** Returns the burned-out coder's ID, 0 if none, or -1 on error.
 */
 int	check_burnout(t_simulation *sim)
 {

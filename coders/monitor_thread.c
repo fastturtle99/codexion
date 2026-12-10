@@ -6,12 +6,17 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 07:26:22 by anasufi           #+#    #+#             */
-/*   Updated: 2026/12/03 06:34:35 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:22:14 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Checks whether the simulation has stopped or all coders are done.
+** Protects shared state using the coordinator mutex.
+** Returns 1 if finished, 0 if still running, or -1 on error.
+*/
 static int	monitor_done(t_simulation *sim)
 {
 	int	i;
@@ -36,6 +41,12 @@ static int	monitor_done(t_simulation *sim)
 	return (done);
 }
 
+/*
+** Entry point for the burnout monitor thread.
+** Repeatedly checks for burnout or simulation completion.
+** Sleeps for 1 ms between checks and stops on an error.
+** Returns NULL when monitoring finishes.
+*/
 void	*monitor_routine(void *arg)
 {
 	t_simulation	*sim;

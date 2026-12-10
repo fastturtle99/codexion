@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 17:38:52 by anasufi           #+#    #+#             */
-/*   Updated: 2026/10/30 17:38:56 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/09 12:32:08 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+/*
+** Loads the validated command-line arguments into the configuration.
+** Converts numeric values and selects the FIFO or EDF scheduler.
+*/
 void	load_config(t_config *config, char **argv)
 {
 	config->number_of_coders = atoi(argv[1]);

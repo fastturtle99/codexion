@@ -6,13 +6,19 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 23:24:42 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/07 01:23:15 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:02:30 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 #include <stdlib.h>
 
+/*
+** Initializes the simulation and its shared resources.
+** Allocates coder data, creates dongles, and initializes the coordinator.
+** Cleans up allocated resources if initialization fails.
+** Returns 0 on success, otherwise 1.
+*/
 int	init_simulation(t_simulation *sim, t_config *config)
 {
 	sim->config = config;
@@ -35,6 +41,11 @@ int	init_simulation(t_simulation *sim, t_config *config)
 	return (0);
 }
 
+/*
+** Releases the resources allocated for the simulation.
+** Destroys the coordinator and dongle synchronization objects.
+** Frees the dongle and coder arrays.
+*/
 void	destroy_simulation(t_simulation *sim)
 {
 	destroy_coordinator(&sim->coord);

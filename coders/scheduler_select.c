@@ -6,14 +6,17 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 08:04:52 by anasufi           #+#    #+#             */
-/*   Updated: 2026/12/03 06:57:05 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:12:10 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-// This helper answers one question:
-// Can this request be granted without violating our priority rules
+/*
+** Checks whether a waiting request can receive its dongles.
+** Requires a valid deadline, an available pair, and no priority block.
+** Returns 1 if the request is eligible, otherwise 0.
+*/
 static int	request_eligible(t_coordinator *coord, t_request req, long long now)
 {
 	int	left;
@@ -30,6 +33,11 @@ static int	request_eligible(t_coordinator *coord, t_request req, long long now)
 	return (1);
 }
 
+/*
+** Searches the waiting queue for the highest-priority eligible request.
+** Compares eligible requests using the configured scheduler.
+** Returns the selected heap index, or -1 if none is eligible.
+*/
 int	find_eligible_index(t_coordinator *coord, long long now)
 {
 	int	i;

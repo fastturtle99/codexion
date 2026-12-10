@@ -6,16 +6,18 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 06:38:05 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 05:43:37 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:16:53 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 #include <errno.h>
 
-// This helper checks: Has the deadline already expired?
-// Are its dongles currently occupied?
-// If theyre free, when will they both finish CD?
+/*
+** Finds when a request's dongles will finish cooling down.
+** Ignores expired requests, reserved dongles, and invalid pairs.
+** Returns a future readiness time, or 0 if none is useful.
+*/
 static long long	request_ready_at(t_coordinator *c, t_request req,
 		long long now)
 {
@@ -37,7 +39,11 @@ static long long	request_ready_at(t_coordinator *c, t_request req,
 	return (ready);
 }
 
-// Find the earliest useful wake-up time
+/*
+** Finds the earliest useful wake-up time for waiting threads.
+** Considers pending dongle cooldowns and the supplied deadline.
+** Returns the earliest applicable absolute time in milliseconds.
+*/
 static long long	next_wake_ms(t_coordinator *c, long long deadline,
 		long long now)
 {
@@ -57,6 +63,12 @@ static long long	next_wake_ms(t_coordinator *c, long long deadline,
 	return (wake_at);
 }
 
+/*
+** Waits for a coordinator state change or a scheduled timeout.
+** Temporarily releases the mutex and reacquires it on waking.
+** Requires the coordinator mutex to be held by the caller.
+** Returns 0 after waiting, or -1 on error or expired deadline.
+*/
 static int	wait_until_change(t_coordinator *c, long long deadline)
 {
 	struct timespec	wake;
@@ -73,6 +85,11 @@ static int	wait_until_change(t_coordinator *c, long long deadline)
 	return (0);
 }
 
+/*
+** Checks whether this coder received its requested dongles.
+** Otherwise waits for a state change unless the simulation stopped.
+** Returns 1 if granted, 0 after waiting, or -1 on failure.
+*/
 static int	wait_once(t_coder *coder, long long deadline)
 {
 	t_coordinator	*c;
@@ -92,6 +109,11 @@ static int	wait_once(t_coder *coder, long long deadline)
 	return (result);
 }
 
+/*
+** Repeatedly attempts scheduling until this coder receives a grant.
+** Waits between attempts and handles simulation stop or deadline.
+** Returns 0 when granted, otherwise 1.
+*/
 int	wait_for_grant(t_coder *coder, long long deadline)
 {
 	t_request	granted;

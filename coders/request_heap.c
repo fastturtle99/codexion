@@ -6,12 +6,17 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/19 02:26:30 by anasufi           #+#    #+#             */
-/*   Updated: 2026/10/19 02:26:38 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:19:27 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Inserts a request into the scheduler's priority heap.
+** Moves the request upward according to FIFO or EDF priority.
+** Returns 0 on success, or 1 if the heap is full.
+*/
 int	heap_push(t_heap *heap, t_request request)
 {
 	int	i;

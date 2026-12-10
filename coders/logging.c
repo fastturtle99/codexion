@@ -6,13 +6,19 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 02:14:42 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 02:34:22 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:23:36 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 #include <stdio.h>
 
+/*
+** Logs a coder's status with its elapsed timestamp.
+** Uses the coordinator mutex to prevent interleaved output.
+** Skips logging if the simulation stopped or time retrieval fails.
+** Returns 0 on success, otherwise 1.
+*/
 int	log_status(t_coder *coder, const char *message)
 {
 	t_coordinator	*coord;
@@ -34,6 +40,12 @@ int	log_status(t_coder *coder, const char *message)
 	return (result);
 }
 
+/*
+** Logs two dongle acquisitions followed by compilation start.
+** Uses the same timestamp and coder ID for all three messages.
+** Requires the coordinator mutex to be held by the caller.
+** Returns 0 on success, otherwise 1.
+*/
 int	log_compile_start_locked(t_coder *coder, long long now)
 {
 	long long	elapsed;

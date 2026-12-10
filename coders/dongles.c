@@ -6,13 +6,17 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 20:01:15 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/02 23:22:43 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:07:49 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 #include <stdlib.h>
 
+/*
+** Destroys the mutex associated with each dongle.
+** Does not free the dongle array itself.
+*/
 void	destroy_dongles(t_dongle *dongles, int count)
 {
 	int	i;
@@ -25,6 +29,11 @@ void	destroy_dongles(t_dongle *dongles, int count)
 	}
 }
 
+/*
+** Initializes each dongle's cooldown, usage state, and mutex.
+** Destroys previously initialized mutexes if an error occurs.
+** Returns 0 on success, otherwise 1.
+*/
 int	init_dongles(t_dongle *dongles, int count)
 {
 	int	i;
@@ -44,6 +53,11 @@ int	init_dongles(t_dongle *dongles, int count)
 	return (0);
 }
 
+/*
+** Allocates and initializes the requested number of dongles.
+** Frees the array if initialization fails.
+** Returns the allocated array, or NULL on failure.
+*/
 t_dongle	*alloc_dongles(int count)
 {
 	t_dongle	*dongles;

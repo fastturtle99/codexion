@@ -6,12 +6,18 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 08:15:02 by anasufi           #+#    #+#             */
-/*   Updated: 2026/12/03 06:46:29 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:17:21 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Releases a coder's dongle reservations and grant status.
+** Sets both dongles' cooldown deadlines.
+** Broadcasts the change to waiting threads.
+** Must be called while holding the coordinator mutex.
+*/
 static void	clear_pair(t_coder *coder, long long now)
 {
 	t_coordinator	*coord;
@@ -27,6 +33,11 @@ static void	clear_pair(t_coder *coder, long long now)
 	pthread_cond_broadcast(&coord->changed);
 }
 
+/*
+** Releases a coder's reserved dongles under mutex protection.
+** Updates their cooldown deadlines and wakes waiting threads.
+** Returns 0 on success, otherwise 1.
+*/
 int	release_pair(t_coder *coder)
 {
 	t_coordinator	*coord;

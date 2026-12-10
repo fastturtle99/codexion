@@ -6,12 +6,17 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/25 08:08:37 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/25 08:08:43 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:22:33 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Checks whether the coordinator has stopped the simulation.
+** Protects the shared stop flag with the coordinator mutex.
+** Returns 1 if stopped, 0 if running, or -1 on error.
+*/
 int	coder_stopped(t_coder *coder)
 {
 	int	stopped;
@@ -24,6 +29,11 @@ int	coder_stopped(t_coder *coder)
 	return (stopped);
 }
 
+/*
+** Sleeps in chunks of at most 5 ms while checking for shutdown.
+** Allows coder threads to react quickly to simulation stop.
+** Returns 0 if the sleep finishes, otherwise 1.
+*/
 int	coder_sleep(t_coder *coder, int ms)
 {
 	int	chunk;

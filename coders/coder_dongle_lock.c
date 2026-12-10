@@ -6,12 +6,18 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 05:24:26 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 05:24:31 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:24:14 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Locks both required dongle mutexes in ascending index order.
+** Rejects identical indices and releases the first lock on failure.
+** Consistent lock ordering prevents circular-wait deadlocks.
+** Returns 0 on success, otherwise 1.
+*/
 int	lock_coder_dongles(t_coder *coder)
 {
 	int	first;
@@ -38,6 +44,11 @@ int	lock_coder_dongles(t_coder *coder)
 	return (0);
 }
 
+/*
+** Unlocks both dongle mutexes held by a coder.
+** Attempts both unlocks even if the first fails.
+** Returns 0 on success, otherwise 1.
+*/
 int	unlock_coder_dongles(t_coder *coder)
 {
 	int	error;

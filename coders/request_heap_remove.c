@@ -6,12 +6,15 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 08:13:06 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/27 08:20:18 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:20:46 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
+/*
+** Exchanges two request structures in memory.
+*/
 static void	swap_requests(t_request *a, t_request *b)
 {
 	t_request	tmp;
@@ -21,6 +24,10 @@ static void	swap_requests(t_request *a, t_request *b)
 	*b = tmp;
 }
 
+/*
+** Restores heap ordering by moving an element toward the root.
+** Swaps with its parent while it has higher scheduling priority.
+*/
 static void	sift_up_at(t_heap *heap, int i)
 {
 	int	parent;
@@ -36,6 +43,10 @@ static void	sift_up_at(t_heap *heap, int i)
 	}
 }
 
+/*
+** Restores heap ordering by moving an element downward.
+** Swaps with the highest-priority child when necessary.
+*/
 static void	sift_down_at(t_heap *heap, int i)
 {
 	int	left;
@@ -60,6 +71,11 @@ static void	sift_down_at(t_heap *heap, int i)
 	}
 }
 
+/*
+** Removes a request from any valid index in the priority heap.
+** Replaces it with the last element and restores heap ordering.
+** Returns 0 on success, or 1 for invalid arguments.
+*/
 int	heap_remove_at(t_heap *heap, int index, t_request *out)
 {
 	int	parent;

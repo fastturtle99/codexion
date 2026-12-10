@@ -6,13 +6,18 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 03:21:05 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 03:21:17 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:23:56 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 #include <stddef.h>
 
+/*
+** Waits until a single coder burns out or the simulation stops.
+** Checks the deadline repeatedly and stops the simulation on burnout.
+** Returns 0 when handled successfully, otherwise 1.
+*/
 static int	wait_single_burnout(t_coder *coder)
 {
 	long long	deadline;
@@ -34,6 +39,12 @@ static int	wait_single_burnout(t_coder *coder)
 	}
 }
 
+/*
+** Handles the special case of a simulation with one coder.
+** Locks its only dongle, logs the acquisition, and waits for burnout.
+** Unlocks the dongle and handles errors before exiting.
+** Returns NULL when the coder thread finishes.
+*/
 void	*run_single_coder(t_coder *coder)
 {
 	int	result;

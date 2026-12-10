@@ -6,7 +6,7 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 23:29:16 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/24 16:19:47 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:03:15 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+/*
+** Allocates the coordinator's waiting queue and grant-status array.
+** Initializes all grant statuses to zero.
+** Frees allocated memory if an allocation fails.
+** Returns 0 on success, otherwise 1.
+*/
 static int	init_coord_buffers(t_coordinator *coord)
 {
 	int	n;
@@ -32,6 +38,11 @@ static int	init_coord_buffers(t_coordinator *coord)
 	return (0);
 }
 
+/*
+** Initializes the coordinator mutex and condition variable.
+** Destroys the mutex if condition initialization fails.
+** Returns 0 on success, otherwise 1.
+*/
 static int	init_coord_sync(t_coordinator *coord)
 {
 	if (pthread_mutex_init(&coord->mutex, NULL) != 0)
@@ -44,6 +55,12 @@ static int	init_coord_sync(t_coordinator *coord)
 	return (0);
 }
 
+/*
+** Initializes the shared coordinator and scheduling state.
+** Sets up the waiting queue, grant tracking, and synchronization.
+** Releases allocated buffers if synchronization setup fails.
+** Returns 0 on success, otherwise 1.
+*/
 int	init_coordinator(t_coordinator *coord, t_dongle *dongles, t_config *config)
 {
 	coord->dongles = dongles;
@@ -65,6 +82,10 @@ int	init_coordinator(t_coordinator *coord, t_dongle *dongles, t_config *config)
 	return (0);
 }
 
+/*
+** Destroys the coordinator's condition variable and mutex.
+** Frees the grant-status array and waiting queue.
+*/
 void	destroy_coordinator(t_coordinator *coord)
 {
 	pthread_cond_destroy(&coord->changed);

@@ -6,13 +6,19 @@
 /*   By: anasufi <anasufi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:20:23 by anasufi           #+#    #+#             */
-/*   Updated: 2026/11/30 02:59:19 by anasufi          ###   ########.fr       */
+/*   Updated: 2026/12/10 15:07:10 by anasufi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 #include <stdio.h>
 
+/*
+** Stops the simulation while the coordinator mutex is held.
+** Records the burnout ID and logs burnout if coder_id is positive.
+** Wakes waiting threads using a condition-variable broadcast.
+** Returns 0 on success, otherwise 1.
+*/
 int	stop_simulation_locked(t_coordinator *coord, int coder_id)
 {
 	long long	now;
@@ -35,6 +41,11 @@ int	stop_simulation_locked(t_coordinator *coord, int coder_id)
 	return (result);
 }
 
+/*
+** Stops the simulation with coordinator mutex protection.
+** Calls stop_simulation_locked() and releases the mutex.
+** Returns 0 on success, otherwise 1.
+*/
 int	stop_simulation(t_coordinator *coord, int coder_id)
 {
 	int	result;
